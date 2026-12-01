@@ -24,5 +24,10 @@ nav:
       - Отчёт: lab1/report.md
   - ЛР2:
       - Отчёт: lab2/report.md
+  - ЛР3:
+      - Отчёт: lab3/report.md
+      - Примеры запросов: lab3/examples.md
   - Практики:
       - "2.1–2.3. Django, автовладельцы": practices/pr2.md
+      - 3.1. Запросы ORM: practices/pr3_1.md
+      - 3.2. Django REST Framework: practices/pr3_2.md

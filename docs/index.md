@@ -8,4 +8,7 @@
 |---|---|
 | [ЛР1](lab1/report.md) | Работа с сокетами |
 | [ЛР2](lab2/report.md) | Простой сайт на Django: научные конференции |
+| [ЛР3](lab3/report.md) | REST API на Django REST Framework: альпинистский клуб |
 | [Практики 2.1–2.3](practices/pr2.md) | Django: модели, админка, представления, формы, расширение пользователя |
+| [Практика 3.1](practices/pr3_1.md) | Запросы Django ORM |
+| [Практика 3.2](practices/pr3_2.md) | Django REST Framework |

@@ -1,0 +1,472 @@
+[
+{
+  "model": "climbing.club",
+  "pk": 1,
+  "fields": {
+    "name": "Альпклуб ИТМО",
+    "country": "Россия",
+    "city": "Санкт-Петербург",
+    "contact_person": "Соколов Андрей",
+    "email": "alpclub@itmo.example",
+    "phone": "+7 812 000-00-01"
+  }
+},
+{
+  "model": "climbing.club",
+  "pk": 2,
+  "fields": {
+    "name": "Вертикаль",
+    "country": "Россия",
+    "city": "Москва",
+    "contact_person": "Лебедева Ольга",
+    "email": "info@vertical.example",
+    "phone": "+7 495 000-00-02"
+  }
+},
+{
+  "model": "climbing.club",
+  "pk": 3,
+  "fields": {
+    "name": "Ala-Too Alpine Club",
+    "country": "Киргизия",
+    "city": "Бишкек",
+    "contact_person": "Асанов Бакыт",
+    "email": "club@alatoo.example",
+    "phone": "+996 312 00-00-03"
+  }
+},
+{
+  "model": "climbing.climber",
+  "pk": 1,
+  "fields": {
+    "last_name": "Иванов",
+    "first_name": "Пётр",
+    "address": "Санкт-Петербург, ул. Гороховая, 12",
+    "phone": "+7 911 100-00-01",
+    "club": 1
+  }
+},
+{
+  "model": "climbing.climber",
+  "pk": 2,
+  "fields": {
+    "last_name": "Смирнова",
+    "first_name": "Ольга",
+    "address": "Санкт-Петербург, Московский пр., 100",
+    "phone": "+7 921 100-00-02",
+    "club": 1
+  }
+},
+{
+  "model": "climbing.climber",
+  "pk": 3,
+  "fields": {
+    "last_name": "Кузнецов",
+    "first_name": "Алексей",
+    "address": "Санкт-Петербург, ул. Савушкина, 3",
+    "phone": "+7 931 100-00-03",
+    "club": 1
+  }
+},
+{
+  "model": "climbing.climber",
+  "pk": 4,
+  "fields": {
+    "last_name": "Орлов",
+    "first_name": "Денис",
+    "address": "Москва, ул. Арбат, 5",
+    "phone": "+7 903 200-00-04",
+    "club": 2
+  }
+},
+{
+  "model": "climbing.climber",
+  "pk": 5,
+  "fields": {
+    "last_name": "Волкова",
+    "first_name": "Мария",
+    "address": "Москва, Ленинский пр., 30",
+    "phone": "+7 909 200-00-05",
+    "club": 2
+  }
+},
+{
+  "model": "climbing.climber",
+  "pk": 6,
+  "fields": {
+    "last_name": "Асанов",
+    "first_name": "Бакыт",
+    "address": "Бишкек, пр. Чуй, 120",
+    "phone": "+996 700 300-00-06",
+    "club": 3
+  }
+},
+{
+  "model": "climbing.climber",
+  "pk": 7,
+  "fields": {
+    "last_name": "Токтогулов",
+    "first_name": "Айбек",
+    "address": "Бишкек, ул. Киевская, 44",
+    "phone": "+996 770 300-00-07",
+    "club": 3
+  }
+},
+{
+  "model": "climbing.climber",
+  "pk": 8,
+  "fields": {
+    "last_name": "Белов",
+    "first_name": "Игорь",
+    "address": "Санкт-Петербург, ул. Типанова, 10",
+    "phone": "+7 952 100-00-08",
+    "club": 1
+  }
+},
+{
+  "model": "climbing.mountain",
+  "pk": 1,
+  "fields": {
+    "name": "Эльбрус",
+    "height": 5642,
+    "country": "Россия",
+    "region": "Кабардино-Балкария, Приэльбрусье"
+  }
+},
+{
+  "model": "climbing.mountain",
+  "pk": 2,
+  "fields": {
+    "name": "Казбек",
+    "height": 5033,
+    "country": "Россия / Грузия",
+    "region": "Центральный Кавказ"
+  }
+},
+{
+  "model": "climbing.mountain",
+  "pk": 3,
+  "fields": {
+    "name": "Пик Ленина",
+    "height": 7134,
+    "country": "Киргизия / Таджикистан",
+    "region": "Памир, Заалайский хребет"
+  }
+},
+{
+  "model": "climbing.mountain",
+  "pk": 4,
+  "fields": {
+    "name": "Белуха",
+    "height": 4506,
+    "country": "Россия / Казахстан",
+    "region": "Алтай, Катунский хребет"
+  }
+},
+{
+  "model": "climbing.mountain",
+  "pk": 5,
+  "fields": {
+    "name": "Монблан",
+    "height": 4806,
+    "country": "Франция / Италия",
+    "region": "Альпы, массив Монблан"
+  }
+},
+{
+  "model": "climbing.route",
+  "pk": 1,
+  "fields": {
+    "mountain": 1,
+    "name": "Классика с юга",
+    "description": "От станции Гарабаши через приюты Бочки и седловину на Западную вершину.",
+    "duration_days": 7
+  }
+},
+{
+  "model": "climbing.route",
+  "pk": 2,
+  "fields": {
+    "mountain": 1,
+    "name": "С севера",
+    "description": "От поляны Эммануэля через скалы Ленца на Восточную вершину.",
+    "duration_days": 9
+  }
+},
+{
+  "model": "climbing.route",
+  "pk": 3,
+  "fields": {
+    "mountain": 2,
+    "name": "Классика с грузинской стороны",
+    "description": "Через Гергети, метеостанцию и плато.",
+    "duration_days": 7
+  }
+},
+{
+  "model": "climbing.route",
+  "pk": 4,
+  "fields": {
+    "mountain": 3,
+    "name": "Через Раздельную",
+    "description": "Классический маршрут от базового лагеря Ачик-Таш через лагеря I–III.",
+    "duration_days": 21
+  }
+},
+{
+  "model": "climbing.route",
+  "pk": 5,
+  "fields": {
+    "mountain": 4,
+    "name": "С Аккемского озера",
+    "description": "Через перевал Делоне и седловину Берельское.",
+    "duration_days": 10
+  }
+},
+{
+  "model": "climbing.ascent",
+  "pk": 1,
+  "fields": {
+    "title": "Эльбрус, июль 2025",
+    "route": 1,
+    "planned_start": "2025-07-05T05:00:00Z",
+    "planned_end": "2025-07-12T15:00:00Z",
+    "actual_start": "2025-07-05T06:00:00Z",
+    "actual_end": "2025-07-12T13:00:00Z",
+    "is_successful": true,
+    "report": ""
+  }
+},
+{
+  "model": "climbing.ascent",
+  "pk": 2,
+  "fields": {
+    "title": "Казбек, август 2025",
+    "route": 3,
+    "planned_start": "2025-08-10T04:00:00Z",
+    "planned_end": "2025-08-17T16:00:00Z",
+    "actual_start": "2025-08-10T04:30:00Z",
+    "actual_end": "2025-08-16T15:00:00Z",
+    "is_successful": true,
+    "report": "На спуске Волкова подвернула ногу на леднике, группа спустила её до метеостанции, дальше эвакуация вертолётом."
+  }
+},
+{
+  "model": "climbing.ascent",
+  "pk": 3,
+  "fields": {
+    "title": "Пик Ленина, 2025",
+    "route": 4,
+    "planned_start": "2025-07-20T03:00:00Z",
+    "planned_end": "2025-08-10T17:00:00Z",
+    "actual_start": "2025-07-21T03:00:00Z",
+    "actual_end": "2025-08-08T17:00:00Z",
+    "is_successful": false,
+    "report": "На высоте 6400 м группу накрыла непогода, штурм отменён. Орлов отстал при спуске к лагерю III, найден спасателями через сутки с обморожением."
+  }
+},
+{
+  "model": "climbing.ascent",
+  "pk": 4,
+  "fields": {
+    "title": "Эльбрус с севера, 2026",
+    "route": 2,
+    "planned_start": "2026-06-01T04:00:00Z",
+    "planned_end": "2026-06-10T16:00:00Z",
+    "actual_start": "2026-06-01T04:15:00Z",
+    "actual_end": "2026-06-09T14:00:00Z",
+    "is_successful": true,
+    "report": ""
+  }
+},
+{
+  "model": "climbing.ascent",
+  "pk": 5,
+  "fields": {
+    "title": "Белуха, 2027 (план)",
+    "route": 5,
+    "planned_start": "2027-07-15T05:00:00Z",
+    "planned_end": "2027-07-25T15:00:00Z",
+    "actual_start": null,
+    "actual_end": null,
+    "is_successful": null,
+    "report": ""
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 1,
+  "fields": {
+    "ascent": 1,
+    "climber": 1,
+    "outcome": "success",
+    "incident": "",
+    "is_leader": true
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 2,
+  "fields": {
+    "ascent": 1,
+    "climber": 2,
+    "outcome": "success",
+    "incident": "",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 3,
+  "fields": {
+    "ascent": 1,
+    "climber": 3,
+    "outcome": "success",
+    "incident": "",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 4,
+  "fields": {
+    "ascent": 1,
+    "climber": 6,
+    "outcome": "success",
+    "incident": "",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 5,
+  "fields": {
+    "ascent": 2,
+    "climber": 1,
+    "outcome": "success",
+    "incident": "",
+    "is_leader": true
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 6,
+  "fields": {
+    "ascent": 2,
+    "climber": 4,
+    "outcome": "success",
+    "incident": "",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 7,
+  "fields": {
+    "ascent": 2,
+    "climber": 5,
+    "outcome": "injury",
+    "incident": "Подвернула ногу на леднике при спуске, эвакуирована вертолётом",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 8,
+  "fields": {
+    "ascent": 3,
+    "climber": 3,
+    "outcome": "not_reached",
+    "incident": "Не дошёл до вершины: штурм отменён из-за непогоды",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 9,
+  "fields": {
+    "ascent": 3,
+    "climber": 4,
+    "outcome": "injury",
+    "incident": "Отстал при спуске к лагерю III, найден спасателями через сутки, обморожение",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 10,
+  "fields": {
+    "ascent": 3,
+    "climber": 6,
+    "outcome": "not_reached",
+    "incident": "Не дошёл до вершины: штурм отменён из-за непогоды",
+    "is_leader": true
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 11,
+  "fields": {
+    "ascent": 3,
+    "climber": 7,
+    "outcome": "not_reached",
+    "incident": "Не дошёл до вершины: штурм отменён из-за непогоды",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 12,
+  "fields": {
+    "ascent": 4,
+    "climber": 8,
+    "outcome": "success",
+    "incident": "",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 13,
+  "fields": {
+    "ascent": 4,
+    "climber": 2,
+    "outcome": "success",
+    "incident": "",
+    "is_leader": true
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 14,
+  "fields": {
+    "ascent": 4,
+    "climber": 5,
+    "outcome": "success",
+    "incident": "",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 15,
+  "fields": {
+    "ascent": 5,
+    "climber": 8,
+    "outcome": "pending",
+    "incident": "",
+    "is_leader": false
+  }
+},
+{
+  "model": "climbing.ascentparticipant",
+  "pk": 16,
+  "fields": {
+    "ascent": 5,
+    "climber": 1,
+    "outcome": "pending",
+    "incident": "",
+    "is_leader": true
+  }
+}
+]
