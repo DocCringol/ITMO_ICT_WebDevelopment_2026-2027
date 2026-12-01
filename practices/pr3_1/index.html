@@ -1,0 +1,1123 @@
+
+<!doctype html>
+<html lang="ru" class="no-js">
+  <head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+      
+        <link rel="prev" href="../pr2/">
+      
+      
+        <link rel="next" href="../pr3_2/">
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../assets/images/favicon.png">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>3.1. Запросы ORM - Веб-программирование. Шайхиев Эльдар. K3339</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  </head>
+  
+  
+    <body dir="ltr">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#31-django-orm" class="md-skip">
+          Перейти к содержанию
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Верхний колонтитул">
+    <a href="../.." title="Веб-программирование. Шайхиев Эльдар. K3339" class="md-header__button md-logo" aria-label="Веб-программирование. Шайхиев Эльдар. K3339" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"/></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Веб-программирование. Шайхиев Эльдар. K3339
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              3.1. Запросы ORM
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Поиск" placeholder="Поиск" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required>
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"/></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"/></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Поиск">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Очистить" aria-label="Очистить" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"/></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix>
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Инициализация поиска
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+<nav class="md-nav md-nav--primary" aria-label="Навигация" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../.." title="Веб-программирование. Шайхиев Эльдар. K3339" class="md-nav__button md-logo" aria-label="Веб-программирование. Шайхиев Эльдар. K3339" data-md-component="logo">
+      
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 8a3 3 0 0 0 3-3 3 3 0 0 0-3-3 3 3 0 0 0-3 3 3 3 0 0 0 3 3m0 3.54C9.64 9.35 6.5 8 3 8v11c3.5 0 6.64 1.35 9 3.54 2.36-2.19 5.5-3.54 9-3.54V8c-3.5 0-6.64 1.35-9 3.54"/></svg>
+
+    </a>
+    Веб-программирование. Шайхиев Эльдар. K3339
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix>
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../.." class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Главная
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2" >
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР1
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР1
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lab1/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3" >
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР2
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР2
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lab2/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4" >
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    ЛР3
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР3
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lab3/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lab3/examples/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Примеры запросов
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5" checked>
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    Практики
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pr2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1–2.3. Django, автовладельцы
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1. Запросы ORM
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="./" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1. Запросы ORM
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 1. Создание объектов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 2. Фильтрация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 3. Агрегация и аннотация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод программы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../pr3_2/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2. Django REST Framework
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+              
+              <div class="md-sidebar md-sidebar--secondary" data-md-component="sidebar" data-md-type="toc" >
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+<nav class="md-nav md-nav--secondary" aria-label="Содержание">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Содержание
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix>
+      
+        <li class="md-nav__item">
+  <a href="#1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 1. Создание объектов
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 2. Фильтрация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Задание 3. Агрегация и аннотация
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_1" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Код
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#_2" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Вывод программы
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="31-django-orm">Практика 3.1. Запросы Django ORM</h1>
+<p>Проект из практики 2.1, все запросы - в файле <code>practice_3_1.py</code> в корне проекта. Запуск:
+<code>python practice_3_1.py</code>. Создание данных обёрнуто проверкой, поэтому повторный запуск не
+плодит дубли.</p>
+<p><strong><code>related_name</code>.</strong> У внешних ключей и связи М:М заданы обратные имена: <code>owner.ownerships</code>,
+<code>owner.licenses</code>, <code>owner.cars</code>, <code>car.ownerships</code>. Без них обратные связи назывались бы
+<code>ownership_set</code>, <code>driverlicense_set</code>, а в фильтрах - <code>ownership__...</code>. Кроме того, у
+<code>Ownership</code> два FK на разные модели и М:М через неё же, и явные имена делают запросы читаемыми.</p>
+<h2 id="1">Задание 1. Создание объектов</h2>
+<p>Семь владельцев, шесть машин, каждому владельцу - удостоверение и от одной до трёх машин. Связь
+с машиной создаётся через <code>Ownership.objects.create(...)</code>, а не через <code>.add()</code>, чтобы сразу
+заполнить даты владения.</p>
+<h2 id="2">Задание 2. Фильтрация</h2>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>ORM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Машины марки Toyota</td>
+<td><code>Car.objects.filter(brand='Toyota')</code></td>
+</tr>
+<tr>
+<td>Владельцы с именем Олег</td>
+<td><code>CarOwner.objects.filter(first_name='Олег')</code></td>
+</tr>
+<tr>
+<td>Удостоверение по id случайного владельца</td>
+<td><code>owner_id = ...order_by('?').first().id</code>, затем <code>DriverLicense.objects.get(owner_id=owner_id)</code></td>
+</tr>
+<tr>
+<td>Владельцы красных машин</td>
+<td><code>CarOwner.objects.filter(cars__color='красный').distinct()</code></td>
+</tr>
+<tr>
+<td>Владельцы, начавшие владеть машиной в 2010 году</td>
+<td><code>CarOwner.objects.filter(ownerships__start_date__year=2010).distinct()</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>distinct()</code> нужен, потому что фильтр по связи делает JOIN: владелец двух красных машин
+попал бы в выборку дважды.</p>
+<h2 id="3">Задание 3. Агрегация и аннотация</h2>
+<table>
+<thead>
+<tr>
+<th>Запрос</th>
+<th>ORM</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Дата выдачи самого старого удостоверения</td>
+<td><code>DriverLicense.objects.aggregate(oldest=Min('issue_date'))</code></td>
+</tr>
+<tr>
+<td>Самая поздняя дата владения машиной модели Camry</td>
+<td><code>Ownership.objects.filter(car__model='Camry').aggregate(latest=Max('start_date'))</code></td>
+</tr>
+<tr>
+<td>Количество машин у каждого водителя</td>
+<td><code>CarOwner.objects.annotate(cars_count=Count('cars', distinct=True))</code></td>
+</tr>
+<tr>
+<td>Количество машин каждой марки</td>
+<td><code>Car.objects.values('brand').annotate(count=Count('id'))</code> - <code>values()</code> перед <code>annotate()</code> даёт GROUP BY</td>
+</tr>
+<tr>
+<td>Владельцы по дате выдачи удостоверения</td>
+<td><code>CarOwner.objects.order_by('licenses__issue_date').distinct()</code></td>
+</tr>
+</tbody>
+</table>
+<h2 id="_1">Код</h2>
+<div class="highlight"><span class="filename">practice_3_1.py</span><pre><span></span><code><span class="c1"># Практика 3.1: создание объектов и запросы через ORM.</span>
+<span class="c1"># Запуск из папки проекта: python practice_3_1.py</span>
+<span class="kn">import</span><span class="w"> </span><span class="nn">os</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">datetime</span><span class="w"> </span><span class="kn">import</span> <span class="n">date</span>
+
+<span class="kn">import</span><span class="w"> </span><span class="nn">django</span>
+
+<span class="n">os</span><span class="o">.</span><span class="n">environ</span><span class="o">.</span><span class="n">setdefault</span><span class="p">(</span><span class="s1">'DJANGO_SETTINGS_MODULE'</span><span class="p">,</span> <span class="s1">'django_project_shaykhiev.settings'</span><span class="p">)</span>
+<span class="n">django</span><span class="o">.</span><span class="n">setup</span><span class="p">()</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">django.db.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Count</span><span class="p">,</span> <span class="n">Max</span><span class="p">,</span> <span class="n">Min</span>  <span class="c1"># noqa: E402</span>
+
+<span class="kn">from</span><span class="w"> </span><span class="nn">project_first_app.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Car</span><span class="p">,</span> <span class="n">CarOwner</span><span class="p">,</span> <span class="n">DriverLicense</span><span class="p">,</span> <span class="n">Ownership</span>  <span class="c1"># noqa: E402</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'=== Задание 1. Создание владельцев, машин, удостоверений и владений'</span><span class="p">)</span>
+
+<span class="c1"># Повторный запуск не должен плодить дубли</span>
+<span class="k">if</span> <span class="ow">not</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'sidorov'</span><span class="p">)</span><span class="o">.</span><span class="n">exists</span><span class="p">():</span>
+    <span class="n">sidorov</span> <span class="o">=</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'sidorov'</span><span class="p">,</span> <span class="n">last_name</span><span class="o">=</span><span class="s1">'Сидоров'</span><span class="p">,</span> <span class="n">first_name</span><span class="o">=</span><span class="s1">'Олег'</span><span class="p">,</span>
+                                      <span class="n">birth_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">1982</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">20</span><span class="p">),</span> <span class="n">nationality</span><span class="o">=</span><span class="s1">'русский'</span><span class="p">)</span>
+    <span class="n">orlova</span> <span class="o">=</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'orlova'</span><span class="p">,</span> <span class="n">last_name</span><span class="o">=</span><span class="s1">'Орлова'</span><span class="p">,</span> <span class="n">first_name</span><span class="o">=</span><span class="s1">'Мария'</span><span class="p">,</span>
+                                     <span class="n">birth_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">1993</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">8</span><span class="p">),</span> <span class="n">nationality</span><span class="o">=</span><span class="s1">'русская'</span><span class="p">)</span>
+    <span class="n">volkov</span> <span class="o">=</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'volkov'</span><span class="p">,</span> <span class="n">last_name</span><span class="o">=</span><span class="s1">'Волков'</span><span class="p">,</span> <span class="n">first_name</span><span class="o">=</span><span class="s1">'Игорь'</span><span class="p">,</span>
+                                     <span class="n">birth_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">1975</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">14</span><span class="p">),</span> <span class="n">nationality</span><span class="o">=</span><span class="s1">'русский'</span><span class="p">)</span>
+    <span class="n">garipov</span> <span class="o">=</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'garipov'</span><span class="p">,</span> <span class="n">last_name</span><span class="o">=</span><span class="s1">'Гарипов'</span><span class="p">,</span> <span class="n">first_name</span><span class="o">=</span><span class="s1">'Тимур'</span><span class="p">,</span>
+                                      <span class="n">birth_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">1989</span><span class="p">,</span> <span class="mi">12</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">nationality</span><span class="o">=</span><span class="s1">'татарин'</span><span class="p">)</span>
+    <span class="n">belova</span> <span class="o">=</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'belova'</span><span class="p">,</span> <span class="n">last_name</span><span class="o">=</span><span class="s1">'Белова'</span><span class="p">,</span> <span class="n">first_name</span><span class="o">=</span><span class="s1">'Елена'</span><span class="p">,</span>
+                                     <span class="n">birth_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">1998</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">25</span><span class="p">),</span> <span class="n">nationality</span><span class="o">=</span><span class="s1">'русская'</span><span class="p">)</span>
+    <span class="n">zaitsev</span> <span class="o">=</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'zaitsev'</span><span class="p">,</span> <span class="n">last_name</span><span class="o">=</span><span class="s1">'Зайцев'</span><span class="p">,</span> <span class="n">first_name</span><span class="o">=</span><span class="s1">'Олег'</span><span class="p">,</span>
+                                      <span class="n">birth_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">1970</span><span class="p">,</span> <span class="mi">10</span><span class="p">,</span> <span class="mi">10</span><span class="p">),</span> <span class="n">nationality</span><span class="o">=</span><span class="s1">'русский'</span><span class="p">)</span>
+    <span class="n">kim</span> <span class="o">=</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">username</span><span class="o">=</span><span class="s1">'kim'</span><span class="p">,</span> <span class="n">last_name</span><span class="o">=</span><span class="s1">'Ким'</span><span class="p">,</span> <span class="n">first_name</span><span class="o">=</span><span class="s1">'Виктор'</span><span class="p">,</span>
+                                  <span class="n">birth_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">1986</span><span class="p">,</span> <span class="mi">8</span><span class="p">,</span> <span class="mi">3</span><span class="p">),</span> <span class="n">nationality</span><span class="o">=</span><span class="s1">'кореец'</span><span class="p">)</span>
+
+    <span class="n">corolla</span> <span class="o">=</span> <span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">license_plate</span><span class="o">=</span><span class="s1">'Т100ТТ78'</span><span class="p">,</span> <span class="n">brand</span><span class="o">=</span><span class="s1">'Toyota'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'Corolla'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'серебристый'</span><span class="p">)</span>
+    <span class="n">rav4</span> <span class="o">=</span> <span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">license_plate</span><span class="o">=</span><span class="s1">'Т200ТТ78'</span><span class="p">,</span> <span class="n">brand</span><span class="o">=</span><span class="s1">'Toyota'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'RAV4'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'красный'</span><span class="p">)</span>
+    <span class="n">mazda</span> <span class="o">=</span> <span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">license_plate</span><span class="o">=</span><span class="s1">'С300СС78'</span><span class="p">,</span> <span class="n">brand</span><span class="o">=</span><span class="s1">'Mazda'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'6'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'красный'</span><span class="p">)</span>
+    <span class="n">focus</span> <span class="o">=</span> <span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">license_plate</span><span class="o">=</span><span class="s1">'У400УУ78'</span><span class="p">,</span> <span class="n">brand</span><span class="o">=</span><span class="s1">'Ford'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'Focus'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'синий'</span><span class="p">)</span>
+    <span class="n">granta</span> <span class="o">=</span> <span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">license_plate</span><span class="o">=</span><span class="s1">'Х500ХХ78'</span><span class="p">,</span> <span class="n">brand</span><span class="o">=</span><span class="s1">'Lada'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'Granta'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'белый'</span><span class="p">)</span>
+    <span class="n">camry</span> <span class="o">=</span> <span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">license_plate</span><span class="o">=</span><span class="s1">'А600АА78'</span><span class="p">,</span> <span class="n">brand</span><span class="o">=</span><span class="s1">'Toyota'</span><span class="p">,</span> <span class="n">model</span><span class="o">=</span><span class="s1">'Camry'</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">'чёрный'</span><span class="p">)</span>
+
+    <span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">sidorov</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s1">'7801000001'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">issue_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2001</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">orlova</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s1">'7801000002'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">issue_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2012</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
+    <span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">volkov</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s1">'7801000003'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'C'</span><span class="p">,</span> <span class="n">issue_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">1995</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">9</span><span class="p">))</span>
+    <span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">garipov</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s1">'7801000004'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">issue_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2008</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+    <span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">belova</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s1">'7801000005'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'B'</span><span class="p">,</span> <span class="n">issue_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2017</span><span class="p">,</span> <span class="mi">11</span><span class="p">,</span> <span class="mi">11</span><span class="p">))</span>
+    <span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">zaitsev</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s1">'7801000006'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'D'</span><span class="p">,</span> <span class="n">issue_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">1990</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">4</span><span class="p">))</span>
+    <span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">kim</span><span class="p">,</span> <span class="n">number</span><span class="o">=</span><span class="s1">'7801000007'</span><span class="p">,</span> <span class="nb">type</span><span class="o">=</span><span class="s1">'A'</span><span class="p">,</span> <span class="n">issue_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2005</span><span class="p">,</span> <span class="mi">7</span><span class="p">,</span> <span class="mi">7</span><span class="p">))</span>
+
+    <span class="c1"># Связь М:М задаётся через ассоциативную сущность, чтобы сохранить даты владения</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">sidorov</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">corolla</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">end_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2015</span><span class="p">,</span> <span class="mi">5</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">sidorov</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">rav4</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2015</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">orlova</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">corolla</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2015</span><span class="p">,</span> <span class="mi">6</span><span class="p">,</span> <span class="mi">10</span><span class="p">))</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">volkov</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">mazda</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">9</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">end_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">volkov</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">focus</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">),</span> <span class="n">end_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2022</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">volkov</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">granta</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2022</span><span class="p">,</span> <span class="mi">4</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">garipov</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">mazda</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2019</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">belova</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">focus</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2022</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="mi">20</span><span class="p">))</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">zaitsev</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">camry</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2010</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">),</span> <span class="n">end_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2020</span><span class="p">,</span> <span class="mi">1</span><span class="p">,</span> <span class="mi">15</span><span class="p">))</span>
+    <span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">owner</span><span class="o">=</span><span class="n">kim</span><span class="p">,</span> <span class="n">car</span><span class="o">=</span><span class="n">camry</span><span class="p">,</span> <span class="n">start_date</span><span class="o">=</span><span class="n">date</span><span class="p">(</span><span class="mi">2020</span><span class="p">,</span> <span class="mi">2</span><span class="p">,</span> <span class="mi">1</span><span class="p">))</span>
+
+<span class="k">for</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">licenses__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">():</span>
+    <span class="n">cars</span> <span class="o">=</span> <span class="s1">', '</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="nb">str</span><span class="p">(</span><span class="n">o</span><span class="o">.</span><span class="n">car</span><span class="p">)</span> <span class="k">for</span> <span class="n">o</span> <span class="ow">in</span> <span class="n">owner</span><span class="o">.</span><span class="n">ownerships</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="n">owner</span><span class="si">}</span><span class="s1">: удостоверение </span><span class="si">{</span><span class="n">owner</span><span class="o">.</span><span class="n">licenses</span><span class="o">.</span><span class="n">first</span><span class="p">()</span><span class="o">.</span><span class="n">number</span><span class="si">}</span><span class="s1">; машины: </span><span class="si">{</span><span class="n">cars</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">=== Задание 2. Фильтрация'</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Машины марки Toyota:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">brand</span><span class="o">=</span><span class="s1">'Toyota'</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Владельцы с именем Олег:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">first_name</span><span class="o">=</span><span class="s1">'Олег'</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Удостоверение случайного владельца по его id:'</span><span class="p">)</span>
+<span class="n">owner_id</span> <span class="o">=</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">licenses__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'?'</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span><span class="o">.</span><span class="n">id</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">owner_id</span><span class="p">,</span> <span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">owner_id</span><span class="o">=</span><span class="n">owner_id</span><span class="p">))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Владельцы красных машин:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">cars__color</span><span class="o">=</span><span class="s1">'красный'</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Владельцы, начавшие владеть машиной в 2010 году:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">ownerships__start_date__year</span><span class="o">=</span><span class="mi">2010</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">())</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'</span><span class="se">\n</span><span class="s1">=== Задание 3. Агрегация и аннотация'</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Дата выдачи самого старого удостоверения:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">DriverLicense</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">aggregate</span><span class="p">(</span><span class="n">oldest</span><span class="o">=</span><span class="n">Min</span><span class="p">(</span><span class="s1">'issue_date'</span><span class="p">)))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Самая поздняя дата владения машиной модели Camry:'</span><span class="p">)</span>
+<span class="nb">print</span><span class="p">(</span><span class="n">Ownership</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">car__model</span><span class="o">=</span><span class="s1">'Camry'</span><span class="p">)</span><span class="o">.</span><span class="n">aggregate</span><span class="p">(</span><span class="n">latest</span><span class="o">=</span><span class="n">Max</span><span class="p">(</span><span class="s1">'start_date'</span><span class="p">)))</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Количество машин у каждого водителя:'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">licenses__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">cars_count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s1">'cars'</span><span class="p">,</span> <span class="n">distinct</span><span class="o">=</span><span class="kc">True</span><span class="p">)):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">owner</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="n">owner</span><span class="o">.</span><span class="n">cars_count</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Количество машин каждой марки:'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">row</span> <span class="ow">in</span> <span class="n">Car</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">values</span><span class="p">(</span><span class="s1">'brand'</span><span class="p">)</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s1">'id'</span><span class="p">))</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'brand'</span><span class="p">):</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">"  </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'brand'</span><span class="p">]</span><span class="si">}</span><span class="s2">: </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">'count'</span><span class="p">]</span><span class="si">}</span><span class="s2">"</span><span class="p">)</span>
+
+<span class="nb">print</span><span class="p">(</span><span class="s1">'Автовладельцы по дате выдачи удостоверения:'</span><span class="p">)</span>
+<span class="k">for</span> <span class="n">owner</span> <span class="ow">in</span> <span class="n">CarOwner</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">licenses__isnull</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'licenses__issue_date'</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">():</span>
+    <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s1">'  </span><span class="si">{</span><span class="n">owner</span><span class="o">.</span><span class="n">licenses</span><span class="o">.</span><span class="n">first</span><span class="p">()</span><span class="o">.</span><span class="n">issue_date</span><span class="si">}</span><span class="s1"> </span><span class="si">{</span><span class="n">owner</span><span class="si">}</span><span class="s1">'</span><span class="p">)</span>
+</code></pre></div>
+<h2 id="_2">Вывод программы</h2>
+<p>Выборка включает и владельцев из практик 2.1–2.2 (Иванов, Петров), так как база общая.</p>
+<div class="highlight"><pre><span></span><code>=== Задание 1. Создание владельцев, машин, удостоверений и владений
+Белова Елена: удостоверение 7801000005; машины: Ford Focus (У400УУ78)
+Гарипов Тимур: удостоверение 7801000004; машины: Mazda 6 (С300СС78)
+Ким Виктор: удостоверение 7801000007; машины: Toyota Camry (А600АА78)
+Орлова Мария: удостоверение 7801000002; машины: Toyota Corolla (Т100ТТ78)
+Сидоров Олег: удостоверение 7801000001; машины: Toyota Corolla (Т100ТТ78), Toyota RAV4 (Т200ТТ78)
+Волков Игорь: удостоверение 7801000003; машины: Mazda 6 (С300СС78), Ford Focus (У400УУ78), Lada Granta (Х500ХХ78)
+Зайцев Олег: удостоверение 7801000006; машины: Toyota Camry (А600АА78)
+
+=== Задание 2. Фильтрация
+Машины марки Toyota:
+&lt;QuerySet [&lt;Car: Toyota Camry (А123ВС78)&gt;, &lt;Car: Toyota Corolla (Т100ТТ78)&gt;, &lt;Car: Toyota RAV4 (Т200ТТ78)&gt;, &lt;Car: Toyota Camry (А600АА78)&gt;]&gt;
+Владельцы с именем Олег:
+&lt;QuerySet [&lt;CarOwner: Иванов Олег&gt;, &lt;CarOwner: Сидоров Олег&gt;, &lt;CarOwner: Зайцев Олег&gt;]&gt;
+Удостоверение случайного владельца по его id:
+13 7801000007 (Ким Виктор)
+Владельцы красных машин:
+&lt;QuerySet [&lt;CarOwner: Иванов Олег&gt;, &lt;CarOwner: Петров Сергей&gt;, &lt;CarOwner: Сидоров Олег&gt;, &lt;CarOwner: Волков Игорь&gt;, &lt;CarOwner: Гарипов Тимур&gt;]&gt;
+Владельцы, начавшие владеть машиной в 2010 году:
+&lt;QuerySet [&lt;CarOwner: Иванов Олег&gt;, &lt;CarOwner: Сидоров Олег&gt;, &lt;CarOwner: Волков Игорь&gt;, &lt;CarOwner: Зайцев Олег&gt;]&gt;
+
+=== Задание 3. Агрегация и аннотация
+Дата выдачи самого старого удостоверения:
+{'oldest': datetime.date(1990, 4, 4)}
+Самая поздняя дата владения машиной модели Camry:
+{'latest': datetime.date(2020, 2, 1)}
+Количество машин у каждого водителя:
+  Белова Елена: 1
+  Гарипов Тимур: 1
+  Ким Виктор: 1
+  Орлова Мария: 1
+  Сидоров Олег: 2
+  Волков Игорь: 3
+  Зайцев Олег: 1
+Количество машин каждой марки:
+  BMW: 1
+  Ford: 1
+  Hyundai: 1
+  Kia: 1
+  Lada: 2
+  Mazda: 1
+  Skoda: 1
+  Toyota: 4
+  Volkswagen: 1
+Автовладельцы по дате выдачи удостоверения:
+  1990-04-04 Зайцев Олег
+  1995-09-09 Волков Игорь
+  2001-03-01 Сидоров Олег
+  2005-07-07 Ким Виктор
+  2008-02-20 Гарипов Тимур
+  2012-06-15 Орлова Мария
+  2017-11-11 Белова Елена
+</code></pre></div>
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+  
+    Made with
+    <a href="https://squidfunk.github.io/mkdocs-material/" target="_blank" rel="noopener">
+      Material for MkDocs
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": [], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "\u0421\u043a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u043d\u043e \u0432 \u0431\u0443\u0444\u0435\u0440", "clipboard.copy": "\u041a\u043e\u043f\u0438\u0440\u043e\u0432\u0430\u0442\u044c \u0432 \u0431\u0443\u0444\u0435\u0440", "search.result.more.one": "\u0415\u0449\u0451 1 \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.more.other": "\u0415\u0449\u0451 # \u043d\u0430 \u044d\u0442\u043e\u0439 \u0441\u0442\u0440\u0430\u043d\u0438\u0446\u0435", "search.result.none": "\u0421\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439 \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e", "search.result.one": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e 1 \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0435", "search.result.other": "\u041d\u0430\u0439\u0434\u0435\u043d\u043e \u0441\u043e\u0432\u043f\u0430\u0434\u0435\u043d\u0438\u0439: #", "search.result.placeholder": "\u041d\u0430\u0447\u043d\u0438\u0442\u0435 \u043f\u0435\u0447\u0430\u0442\u0430\u0442\u044c \u0434\u043b\u044f \u043f\u043e\u0438\u0441\u043a\u0430", "search.result.term.missing": "\u041e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0443\u0435\u0442", "select.version": "\u0412\u044b\u0431\u0435\u0440\u0438\u0442\u0435 \u0432\u0435\u0440\u0441\u0438\u044e"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+    
+  </body>
+</html>
