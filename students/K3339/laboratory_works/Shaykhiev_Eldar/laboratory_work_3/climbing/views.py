@@ -7,11 +7,11 @@ from rest_framework.exceptions import ValidationError
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from .models import Ascent, AscentParticipant, Climber, Club, Mountain, Route
+from .models import Ascent, AscentParticipant, Climber, Club, Mountain, Route, Section
 from .serializers import (AscentCompleteSerializer, AscentDetailSerializer, AscentSerializer,
                           ClimberDetailSerializer, ClimberSerializer, ClubDetailSerializer, ClubSerializer,
                           MountainDetailSerializer, MountainSerializer, ParticipantSerializer,
-                          RouteDetailSerializer, RouteSerializer)
+                          RouteDetailSerializer, RouteSerializer, SectionSerializer)
 
 
 class DetailSerializerMixin:
@@ -77,13 +77,23 @@ class RouteDetailView(DetailSerializerMixin, generics.RetrieveUpdateDestroyAPIVi
     detail_serializer_class = RouteDetailSerializer
 
 
+class SectionListCreateView(generics.ListCreateAPIView):
+    queryset = Section.objects.annotate(ascents_count=Count('ascents')).prefetch_related('climbers')
+    serializer_class = SectionSerializer
+
+
+class SectionDetailView(generics.RetrieveUpdateAPIView):
+    queryset = Section.objects.annotate(ascents_count=Count('ascents')).prefetch_related('climbers')
+    serializer_class = SectionSerializer
+
+
 class AscentListCreateView(generics.ListCreateAPIView):
-    queryset = Ascent.objects.prefetch_related('climbers')
+    queryset = Ascent.objects.select_related('section').prefetch_related('climbers')
     serializer_class = AscentSerializer
 
 
 class AscentDetailView(DetailSerializerMixin, generics.RetrieveUpdateDestroyAPIView):
-    queryset = Ascent.objects.select_related('route__mountain').prefetch_related('participants__climber')
+    queryset = Ascent.objects.select_related('route__mountain', 'section').prefetch_related('participants__climber')
     serializer_class = AscentSerializer
     detail_serializer_class = AscentDetailSerializer
 
@@ -142,7 +152,7 @@ class AscentsInPeriodView(APIView):
 
     def get(self, request):
         start, end = get_period(request)
-        ascents = (ascents_in_period(start, end).select_related('route__mountain')
+        ascents = (ascents_in_period(start, end).select_related('route__mountain', 'section')
                    .prefetch_related('participants__climber').order_by('actual_start'))
         return Response(AscentDetailSerializer(ascents, many=True).data)
 
@@ -201,7 +211,7 @@ class MountainReportView(APIView):
 
     def get(self, request):
         start, end = get_period(request)
-        ascents = (ascents_in_period(start, end).select_related('route')
+        ascents = (ascents_in_period(start, end).select_related('route', 'section')
                    .annotate(members_count=Count('participants')).order_by('actual_start'))
         mountains = Mountain.objects.filter(routes__ascents__in=ascents).distinct().prefetch_related(
             Prefetch('routes__ascents', queryset=ascents, to_attr='period_ascents'))
@@ -222,6 +232,7 @@ class MountainReportView(APIView):
                     {
                         'id': a.id,
                         'title': a.title,
+                        'section_name': a.section.name,
                         'route': a.route.name,
                         'actual_start': as_text(a.actual_start),
                         'actual_end': as_text(a.actual_end),

@@ -224,9 +224,62 @@
   }
 },
 {
+  "model": "climbing.section",
+  "pk": 1,
+  "fields": {
+    "name": "Отделение ИТМО",
+    "leader": 1,
+    "climbers": [
+      1,
+      4,
+      5
+    ]
+  }
+},
+{
+  "model": "climbing.section",
+  "pk": 2,
+  "fields": {
+    "name": "Памирское отделение",
+    "leader": 6,
+    "climbers": [
+      3,
+      4,
+      6,
+      7
+    ]
+  }
+},
+{
+  "model": "climbing.section",
+  "pk": 3,
+  "fields": {
+    "name": "Северное отделение",
+    "leader": 2,
+    "climbers": [
+      2,
+      5,
+      8
+    ]
+  }
+},
+{
+  "model": "climbing.section",
+  "pk": 4,
+  "fields": {
+    "name": "Алтайское отделение",
+    "leader": 1,
+    "climbers": [
+      1,
+      8
+    ]
+  }
+},
+{
   "model": "climbing.ascent",
   "pk": 1,
   "fields": {
+    "section": 1,
     "title": "Эльбрус, июль 2025",
     "route": 1,
     "planned_start": "2025-07-05T05:00:00Z",
@@ -241,6 +294,7 @@
   "model": "climbing.ascent",
   "pk": 2,
   "fields": {
+    "section": 1,
     "title": "Казбек, август 2025",
     "route": 3,
     "planned_start": "2025-08-10T04:00:00Z",
@@ -255,6 +309,7 @@
   "model": "climbing.ascent",
   "pk": 3,
   "fields": {
+    "section": 2,
     "title": "Пик Ленина, 2025",
     "route": 4,
     "planned_start": "2025-07-20T03:00:00Z",
@@ -269,6 +324,7 @@
   "model": "climbing.ascent",
   "pk": 4,
   "fields": {
+    "section": 3,
     "title": "Эльбрус с севера, 2026",
     "route": 2,
     "planned_start": "2026-06-01T04:00:00Z",
@@ -283,6 +339,7 @@
   "model": "climbing.ascent",
   "pk": 5,
   "fields": {
+    "section": 4,
     "title": "Белуха, 2027 (план)",
     "route": 5,
     "planned_start": "2027-07-15T05:00:00Z",

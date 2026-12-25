@@ -11,6 +11,8 @@ urlpatterns = [
     path('mountains/<int:pk>/', views.MountainDetailView.as_view()),
     path('routes/', views.RouteListCreateView.as_view()),
     path('routes/<int:pk>/', views.RouteDetailView.as_view()),
+    path('sections/', views.SectionListCreateView.as_view()),
+    path('sections/<int:pk>/', views.SectionDetailView.as_view()),
     path('ascents/', views.AscentListCreateView.as_view()),
     path('ascents/<int:pk>/', views.AscentDetailView.as_view()),
     path('ascents/<int:pk>/complete/', views.AscentCompleteView.as_view()),

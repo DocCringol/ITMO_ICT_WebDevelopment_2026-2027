@@ -64,17 +64,34 @@ class Route(models.Model):
         return f'{self.mountain.name}: {self.name}'
 
 
+class Section(models.Model):
+    name = models.CharField('Название отделения', max_length=200)
+    climbers = models.ManyToManyField(Climber, related_name='sections', verbose_name='Состав')
+    leader = models.ForeignKey(Climber, on_delete=models.PROTECT, null=True, blank=True,
+                               related_name='led_sections', verbose_name='Руководитель')
+
+    class Meta:
+        verbose_name = 'Отделение'
+        verbose_name_plural = 'Отделения'
+        ordering = ['name', 'pk']
+
+    def __str__(self):
+        return self.name
+
+
 class Ascent(models.Model):
-    # Восхождение одной группы по маршруту; состав группы - через AscentParticipant
-    title = models.CharField('Название группы', max_length=200)
+    title = models.CharField('Название восхождения', max_length=200)
+    section = models.ForeignKey(Section, on_delete=models.PROTECT, related_name='ascents',
+                                verbose_name='Отделение')
     route = models.ForeignKey(Route, on_delete=models.PROTECT, related_name='ascents', verbose_name='Маршрут')
     planned_start = models.DateTimeField('Плановое начало')
     planned_end = models.DateTimeField('Плановое завершение')
     actual_start = models.DateTimeField('Фактическое начало', null=True, blank=True)
     actual_end = models.DateTimeField('Фактическое завершение', null=True, blank=True)
     # null - восхождение ещё не завершено
-    is_successful = models.BooleanField('Успешно для группы', null=True, blank=True)
-    report = models.TextField('Пояснение о группе', blank=True)
+    is_successful = models.BooleanField('Успешно для отделения', null=True, blank=True)
+    report = models.TextField('Пояснение об отделении', blank=True)
+    # Состав на момент планирования хранится отдельно от текущего состава отделения.
     climbers = models.ManyToManyField(Climber, through='AscentParticipant', related_name='ascents',
                                       verbose_name='Участники')
 
@@ -102,8 +119,7 @@ class AscentParticipant(models.Model):
                                 verbose_name='Альпинист')
     outcome = models.CharField('Итог для участника', max_length=20, choices=OUTCOMES, default='pending')
     incident = models.TextField('Что случилось', blank=True)
-    # Руководитель группы - один из участников восхождения
-    is_leader = models.BooleanField('Руководитель группы', default=False)
+    is_leader = models.BooleanField('Руководитель на восхождении', default=False)
 
     class Meta:
         verbose_name = 'Участник восхождения'
