@@ -741,7 +741,7 @@
   <span class="md-ellipsis">
     
   
-    Практики
+    ЛР4
   
 
     
@@ -754,6 +754,116 @@
         
         <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
           <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    ЛР4
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix>
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lab4/report/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Отчёт
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../lab4/practices/" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики 4.2 и 4.3
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6" >
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Практики
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
             <span class="md-nav__icon md-icon"></span>
             
   
@@ -1244,17 +1354,34 @@ Framework.</p>
         <span class="k">return</span> <span class="sa">f</span><span class="s1">'</span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">mountain</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">: </span><span class="si">{</span><span class="bp">self</span><span class="o">.</span><span class="n">name</span><span class="si">}</span><span class="s1">'</span>
 
 
+<span class="k">class</span><span class="w"> </span><span class="nc">Section</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
+    <span class="n">name</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'Название отделения'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+    <span class="n">climbers</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Climber</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'sections'</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s1">'Состав'</span><span class="p">)</span>
+    <span class="n">leader</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span><span class="n">Climber</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">PROTECT</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span>
+                               <span class="n">related_name</span><span class="o">=</span><span class="s1">'led_sections'</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s1">'Руководитель'</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">verbose_name</span> <span class="o">=</span> <span class="s1">'Отделение'</span>
+        <span class="n">verbose_name_plural</span> <span class="o">=</span> <span class="s1">'Отделения'</span>
+        <span class="n">ordering</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'name'</span><span class="p">,</span> <span class="s1">'pk'</span><span class="p">]</span>
+
+    <span class="k">def</span><span class="w"> </span><span class="fm">__str__</span><span class="p">(</span><span class="bp">self</span><span class="p">):</span>
+        <span class="k">return</span> <span class="bp">self</span><span class="o">.</span><span class="n">name</span>
+
+
 <span class="k">class</span><span class="w"> </span><span class="nc">Ascent</span><span class="p">(</span><span class="n">models</span><span class="o">.</span><span class="n">Model</span><span class="p">):</span>
-    <span class="c1"># Восхождение одной группы по маршруту; состав группы - через AscentParticipant</span>
-    <span class="n">title</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'Название группы'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+    <span class="n">title</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'Название восхождения'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">200</span><span class="p">)</span>
+    <span class="n">section</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span><span class="n">Section</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">PROTECT</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'ascents'</span><span class="p">,</span>
+                                <span class="n">verbose_name</span><span class="o">=</span><span class="s1">'Отделение'</span><span class="p">)</span>
     <span class="n">route</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ForeignKey</span><span class="p">(</span><span class="n">Route</span><span class="p">,</span> <span class="n">on_delete</span><span class="o">=</span><span class="n">models</span><span class="o">.</span><span class="n">PROTECT</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'ascents'</span><span class="p">,</span> <span class="n">verbose_name</span><span class="o">=</span><span class="s1">'Маршрут'</span><span class="p">)</span>
     <span class="n">planned_start</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="s1">'Плановое начало'</span><span class="p">)</span>
     <span class="n">planned_end</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="s1">'Плановое завершение'</span><span class="p">)</span>
     <span class="n">actual_start</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="s1">'Фактическое начало'</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">actual_end</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">(</span><span class="s1">'Фактическое завершение'</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="c1"># null - восхождение ещё не завершено</span>
-    <span class="n">is_successful</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">(</span><span class="s1">'Успешно для группы'</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="n">report</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">(</span><span class="s1">'Пояснение о группе'</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">is_successful</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">(</span><span class="s1">'Успешно для отделения'</span><span class="p">,</span> <span class="n">null</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">report</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">(</span><span class="s1">'Пояснение об отделении'</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="c1"># Состав на момент планирования хранится отдельно от текущего состава отделения.</span>
     <span class="n">climbers</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">ManyToManyField</span><span class="p">(</span><span class="n">Climber</span><span class="p">,</span> <span class="n">through</span><span class="o">=</span><span class="s1">'AscentParticipant'</span><span class="p">,</span> <span class="n">related_name</span><span class="o">=</span><span class="s1">'ascents'</span><span class="p">,</span>
                                       <span class="n">verbose_name</span><span class="o">=</span><span class="s1">'Участники'</span><span class="p">)</span>
 
@@ -1282,8 +1409,7 @@ Framework.</p>
                                 <span class="n">verbose_name</span><span class="o">=</span><span class="s1">'Альпинист'</span><span class="p">)</span>
     <span class="n">outcome</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="s1">'Итог для участника'</span><span class="p">,</span> <span class="n">max_length</span><span class="o">=</span><span class="mi">20</span><span class="p">,</span> <span class="n">choices</span><span class="o">=</span><span class="n">OUTCOMES</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="s1">'pending'</span><span class="p">)</span>
     <span class="n">incident</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">TextField</span><span class="p">(</span><span class="s1">'Что случилось'</span><span class="p">,</span> <span class="n">blank</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
-    <span class="c1"># Руководитель группы - один из участников восхождения</span>
-    <span class="n">is_leader</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">(</span><span class="s1">'Руководитель группы'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">is_leader</span> <span class="o">=</span> <span class="n">models</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">(</span><span class="s1">'Руководитель на восхождении'</span><span class="p">,</span> <span class="n">default</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">verbose_name</span> <span class="o">=</span> <span class="s1">'Участник восхождения'</span>
@@ -1741,11 +1867,11 @@ Framework.</p>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.response</span><span class="w"> </span><span class="kn">import</span> <span class="n">Response</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework.views</span><span class="w"> </span><span class="kn">import</span> <span class="n">APIView</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ascent</span><span class="p">,</span> <span class="n">AscentParticipant</span><span class="p">,</span> <span class="n">Climber</span><span class="p">,</span> <span class="n">Club</span><span class="p">,</span> <span class="n">Mountain</span><span class="p">,</span> <span class="n">Route</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ascent</span><span class="p">,</span> <span class="n">AscentParticipant</span><span class="p">,</span> <span class="n">Climber</span><span class="p">,</span> <span class="n">Club</span><span class="p">,</span> <span class="n">Mountain</span><span class="p">,</span> <span class="n">Route</span><span class="p">,</span> <span class="n">Section</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">.serializers</span><span class="w"> </span><span class="kn">import</span> <span class="p">(</span><span class="n">AscentCompleteSerializer</span><span class="p">,</span> <span class="n">AscentDetailSerializer</span><span class="p">,</span> <span class="n">AscentSerializer</span><span class="p">,</span>
                           <span class="n">ClimberDetailSerializer</span><span class="p">,</span> <span class="n">ClimberSerializer</span><span class="p">,</span> <span class="n">ClubDetailSerializer</span><span class="p">,</span> <span class="n">ClubSerializer</span><span class="p">,</span>
                           <span class="n">MountainDetailSerializer</span><span class="p">,</span> <span class="n">MountainSerializer</span><span class="p">,</span> <span class="n">ParticipantSerializer</span><span class="p">,</span>
-                          <span class="n">RouteDetailSerializer</span><span class="p">,</span> <span class="n">RouteSerializer</span><span class="p">)</span>
+                          <span class="n">RouteDetailSerializer</span><span class="p">,</span> <span class="n">RouteSerializer</span><span class="p">,</span> <span class="n">SectionSerializer</span><span class="p">)</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">DetailSerializerMixin</span><span class="p">:</span>
@@ -1811,13 +1937,23 @@ Framework.</p>
     <span class="n">detail_serializer_class</span> <span class="o">=</span> <span class="n">RouteDetailSerializer</span>
 
 
+<span class="k">class</span><span class="w"> </span><span class="nc">SectionListCreateView</span><span class="p">(</span><span class="n">generics</span><span class="o">.</span><span class="n">ListCreateAPIView</span><span class="p">):</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Section</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">ascents_count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s1">'ascents'</span><span class="p">))</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s1">'climbers'</span><span class="p">)</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">SectionSerializer</span>
+
+
+<span class="k">class</span><span class="w"> </span><span class="nc">SectionDetailView</span><span class="p">(</span><span class="n">generics</span><span class="o">.</span><span class="n">RetrieveUpdateAPIView</span><span class="p">):</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Section</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">ascents_count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s1">'ascents'</span><span class="p">))</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s1">'climbers'</span><span class="p">)</span>
+    <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">SectionSerializer</span>
+
+
 <span class="k">class</span><span class="w"> </span><span class="nc">AscentListCreateView</span><span class="p">(</span><span class="n">generics</span><span class="o">.</span><span class="n">ListCreateAPIView</span><span class="p">):</span>
-    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Ascent</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s1">'climbers'</span><span class="p">)</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Ascent</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'section'</span><span class="p">)</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s1">'climbers'</span><span class="p">)</span>
     <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">AscentSerializer</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">AscentDetailView</span><span class="p">(</span><span class="n">DetailSerializerMixin</span><span class="p">,</span> <span class="n">generics</span><span class="o">.</span><span class="n">RetrieveUpdateDestroyAPIView</span><span class="p">):</span>
-    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Ascent</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'route__mountain'</span><span class="p">)</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s1">'participants__climber'</span><span class="p">)</span>
+    <span class="n">queryset</span> <span class="o">=</span> <span class="n">Ascent</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'route__mountain'</span><span class="p">,</span> <span class="s1">'section'</span><span class="p">)</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s1">'participants__climber'</span><span class="p">)</span>
     <span class="n">serializer_class</span> <span class="o">=</span> <span class="n">AscentSerializer</span>
     <span class="n">detail_serializer_class</span> <span class="o">=</span> <span class="n">AscentDetailSerializer</span>
 
@@ -1876,7 +2012,7 @@ Framework.</p>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
         <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">get_period</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
-        <span class="n">ascents</span> <span class="o">=</span> <span class="p">(</span><span class="n">ascents_in_period</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'route__mountain'</span><span class="p">)</span>
+        <span class="n">ascents</span> <span class="o">=</span> <span class="p">(</span><span class="n">ascents_in_period</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'route__mountain'</span><span class="p">,</span> <span class="s1">'section'</span><span class="p">)</span>
                    <span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span><span class="s1">'participants__climber'</span><span class="p">)</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'actual_start'</span><span class="p">))</span>
         <span class="k">return</span> <span class="n">Response</span><span class="p">(</span><span class="n">AscentDetailSerializer</span><span class="p">(</span><span class="n">ascents</span><span class="p">,</span> <span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span><span class="o">.</span><span class="n">data</span><span class="p">)</span>
 
@@ -1935,7 +2071,7 @@ Framework.</p>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">get</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">request</span><span class="p">):</span>
         <span class="n">start</span><span class="p">,</span> <span class="n">end</span> <span class="o">=</span> <span class="n">get_period</span><span class="p">(</span><span class="n">request</span><span class="p">)</span>
-        <span class="n">ascents</span> <span class="o">=</span> <span class="p">(</span><span class="n">ascents_in_period</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'route'</span><span class="p">)</span>
+        <span class="n">ascents</span> <span class="o">=</span> <span class="p">(</span><span class="n">ascents_in_period</span><span class="p">(</span><span class="n">start</span><span class="p">,</span> <span class="n">end</span><span class="p">)</span><span class="o">.</span><span class="n">select_related</span><span class="p">(</span><span class="s1">'route'</span><span class="p">,</span> <span class="s1">'section'</span><span class="p">)</span>
                    <span class="o">.</span><span class="n">annotate</span><span class="p">(</span><span class="n">members_count</span><span class="o">=</span><span class="n">Count</span><span class="p">(</span><span class="s1">'participants'</span><span class="p">))</span><span class="o">.</span><span class="n">order_by</span><span class="p">(</span><span class="s1">'actual_start'</span><span class="p">))</span>
         <span class="n">mountains</span> <span class="o">=</span> <span class="n">Mountain</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">routes__ascents__in</span><span class="o">=</span><span class="n">ascents</span><span class="p">)</span><span class="o">.</span><span class="n">distinct</span><span class="p">()</span><span class="o">.</span><span class="n">prefetch_related</span><span class="p">(</span>
             <span class="n">Prefetch</span><span class="p">(</span><span class="s1">'routes__ascents'</span><span class="p">,</span> <span class="n">queryset</span><span class="o">=</span><span class="n">ascents</span><span class="p">,</span> <span class="n">to_attr</span><span class="o">=</span><span class="s1">'period_ascents'</span><span class="p">))</span>
@@ -1956,6 +2092,7 @@ Framework.</p>
                     <span class="p">{</span>
                         <span class="s1">'id'</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">id</span><span class="p">,</span>
                         <span class="s1">'title'</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">title</span><span class="p">,</span>
+                        <span class="s1">'section_name'</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">section</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
                         <span class="s1">'route'</span><span class="p">:</span> <span class="n">a</span><span class="o">.</span><span class="n">route</span><span class="o">.</span><span class="n">name</span><span class="p">,</span>
                         <span class="s1">'actual_start'</span><span class="p">:</span> <span class="n">as_text</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">actual_start</span><span class="p">),</span>
                         <span class="s1">'actual_end'</span><span class="p">:</span> <span class="n">as_text</span><span class="p">(</span><span class="n">a</span><span class="o">.</span><span class="n">actual_end</span><span class="p">),</span>
@@ -1975,7 +2112,7 @@ Framework.</p>
 <div class="highlight"><pre><span></span><code><span class="kn">from</span><span class="w"> </span><span class="nn">django.db</span><span class="w"> </span><span class="kn">import</span> <span class="n">transaction</span>
 <span class="kn">from</span><span class="w"> </span><span class="nn">rest_framework</span><span class="w"> </span><span class="kn">import</span> <span class="n">serializers</span>
 
-<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ascent</span><span class="p">,</span> <span class="n">AscentParticipant</span><span class="p">,</span> <span class="n">Climber</span><span class="p">,</span> <span class="n">Club</span><span class="p">,</span> <span class="n">Mountain</span><span class="p">,</span> <span class="n">Route</span>
+<span class="kn">from</span><span class="w"> </span><span class="nn">.models</span><span class="w"> </span><span class="kn">import</span> <span class="n">Ascent</span><span class="p">,</span> <span class="n">AscentParticipant</span><span class="p">,</span> <span class="n">Climber</span><span class="p">,</span> <span class="n">Club</span><span class="p">,</span> <span class="n">Mountain</span><span class="p">,</span> <span class="n">Route</span><span class="p">,</span> <span class="n">Section</span>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">ClubSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
@@ -2027,6 +2164,36 @@ Framework.</p>
         <span class="n">fields</span> <span class="o">=</span> <span class="s1">'__all__'</span>
 
 
+<span class="k">class</span><span class="w"> </span><span class="nc">SectionSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
+    <span class="n">climbers</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">PrimaryKeyRelatedField</span><span class="p">(</span><span class="n">queryset</span><span class="o">=</span><span class="n">Climber</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">leader</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">PrimaryKeyRelatedField</span><span class="p">(</span><span class="n">queryset</span><span class="o">=</span><span class="n">Climber</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="n">required</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">ascents_count</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">IntegerField</span><span class="p">(</span><span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+
+    <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
+        <span class="n">model</span> <span class="o">=</span> <span class="n">Section</span>
+        <span class="n">fields</span> <span class="o">=</span> <span class="p">[</span><span class="s1">'id'</span><span class="p">,</span> <span class="s1">'name'</span><span class="p">,</span> <span class="s1">'climbers'</span><span class="p">,</span> <span class="s1">'leader'</span><span class="p">,</span> <span class="s1">'ascents_count'</span><span class="p">]</span>
+
+    <span class="nd">@staticmethod</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">check_roster</span><span class="p">(</span><span class="n">climbers</span><span class="p">,</span> <span class="n">leader</span><span class="p">):</span>
+        <span class="k">if</span> <span class="ow">not</span> <span class="n">climbers</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">({</span><span class="s1">'climbers'</span><span class="p">:</span> <span class="s1">'Добавьте участников отделения'</span><span class="p">})</span>
+        <span class="k">if</span> <span class="n">leader</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">climbers</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">({</span><span class="s1">'leader'</span><span class="p">:</span> <span class="s1">'Руководитель должен входить в отделение'</span><span class="p">})</span>
+
+    <span class="nd">@transaction</span><span class="o">.</span><span class="n">atomic</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">validated_data</span><span class="p">):</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">check_roster</span><span class="p">(</span><span class="n">validated_data</span><span class="p">[</span><span class="s1">'climbers'</span><span class="p">],</span> <span class="n">validated_data</span><span class="p">[</span><span class="s1">'leader'</span><span class="p">])</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">validated_data</span><span class="p">)</span>
+
+    <span class="nd">@transaction</span><span class="o">.</span><span class="n">atomic</span>
+    <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="n">validated_data</span><span class="p">):</span>
+        <span class="n">instance</span> <span class="o">=</span> <span class="n">Section</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_for_update</span><span class="p">()</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">instance</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span>
+        <span class="n">climbers</span> <span class="o">=</span> <span class="n">validated_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'climbers'</span><span class="p">,</span> <span class="n">instance</span><span class="o">.</span><span class="n">climbers</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+        <span class="n">leader</span> <span class="o">=</span> <span class="n">validated_data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'leader'</span><span class="p">,</span> <span class="n">instance</span><span class="o">.</span><span class="n">leader</span><span class="p">)</span>
+        <span class="bp">self</span><span class="o">.</span><span class="n">check_roster</span><span class="p">(</span><span class="n">climbers</span><span class="p">,</span> <span class="n">leader</span><span class="p">)</span>
+        <span class="k">return</span> <span class="nb">super</span><span class="p">()</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">instance</span><span class="p">,</span> <span class="n">validated_data</span><span class="p">)</span>
+
+
 <span class="k">class</span><span class="w"> </span><span class="nc">AscentSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">ModelSerializer</span><span class="p">):</span>
     <span class="c1"># Связь М:М идёт через AscentParticipant, поэтому DRF сам её не пишет -</span>
     <span class="c1"># состав группы передаётся списком id и сохраняется вручную</span>
@@ -2034,6 +2201,8 @@ Framework.</p>
                                                   <span class="n">label</span><span class="o">=</span><span class="s1">'Участники'</span><span class="p">)</span>
     <span class="n">leader</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">PrimaryKeyRelatedField</span><span class="p">(</span><span class="n">queryset</span><span class="o">=</span><span class="n">Climber</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">,</span>
                                                 <span class="n">write_only</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s1">'Руководитель'</span><span class="p">)</span>
+    <span class="n">section</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">PrimaryKeyRelatedField</span><span class="p">(</span><span class="n">queryset</span><span class="o">=</span><span class="n">Section</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">all</span><span class="p">(),</span> <span class="n">required</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
+    <span class="n">section_name</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s1">'section.name'</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">Ascent</span>
@@ -2048,25 +2217,45 @@ Framework.</p>
         <span class="n">actual_end</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'actual_end'</span><span class="p">,</span> <span class="nb">getattr</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">instance</span><span class="p">,</span> <span class="s1">'actual_end'</span><span class="p">,</span> <span class="kc">None</span><span class="p">))</span>
         <span class="k">if</span> <span class="n">actual_start</span> <span class="ow">and</span> <span class="n">actual_end</span> <span class="ow">and</span> <span class="n">actual_end</span> <span class="o">&lt;</span> <span class="n">actual_start</span><span class="p">:</span>
             <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span><span class="s1">'Фактическое завершение раньше фактического начала'</span><span class="p">)</span>
+        <span class="n">section</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'section'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="n">section</span> <span class="ow">and</span> <span class="bp">self</span><span class="o">.</span><span class="n">instance</span> <span class="ow">and</span> <span class="n">section</span><span class="o">.</span><span class="n">pk</span> <span class="o">!=</span> <span class="bp">self</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">section_id</span><span class="p">:</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">({</span><span class="s1">'section'</span><span class="p">:</span> <span class="s1">'Отделение выбирается при создании восхождения'</span><span class="p">})</span>
+        <span class="k">if</span> <span class="n">section</span> <span class="ow">and</span> <span class="ow">not</span> <span class="bp">self</span><span class="o">.</span><span class="n">instance</span> <span class="ow">and</span> <span class="p">(</span><span class="s1">'climbers'</span> <span class="ow">in</span> <span class="n">data</span> <span class="ow">or</span> <span class="s1">'leader'</span> <span class="ow">in</span> <span class="n">data</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">({</span><span class="s1">'section'</span><span class="p">:</span> <span class="s1">'Состав и руководитель берутся из отделения'</span><span class="p">})</span>
         <span class="k">if</span> <span class="s1">'leader'</span> <span class="ow">in</span> <span class="n">data</span><span class="p">:</span>
             <span class="n">climbers</span> <span class="o">=</span> <span class="n">data</span><span class="o">.</span><span class="n">get</span><span class="p">(</span><span class="s1">'climbers'</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">climbers</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
                 <span class="n">climbers</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">climbers</span><span class="o">.</span><span class="n">all</span><span class="p">()</span> <span class="k">if</span> <span class="bp">self</span><span class="o">.</span><span class="n">instance</span> <span class="k">else</span> <span class="p">[]</span>
             <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s1">'leader'</span><span class="p">]</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">climbers</span><span class="p">:</span>
-                <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">({</span><span class="s1">'leader'</span><span class="p">:</span> <span class="s1">'Руководитель должен входить в группу'</span><span class="p">})</span>
+                <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">({</span><span class="s1">'leader'</span><span class="p">:</span> <span class="s1">'Руководитель должен входить в состав восхождения'</span><span class="p">})</span>
         <span class="k">return</span> <span class="n">data</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">create</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">validated_data</span><span class="p">):</span>
         <span class="n">climbers</span> <span class="o">=</span> <span class="n">validated_data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'climbers'</span><span class="p">,</span> <span class="p">[])</span>
         <span class="n">leader</span> <span class="o">=</span> <span class="n">validated_data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'leader'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
+        <span class="n">section</span> <span class="o">=</span> <span class="n">validated_data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'section'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
-            <span class="n">ascent</span> <span class="o">=</span> <span class="n">Ascent</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="o">**</span><span class="n">validated_data</span><span class="p">)</span>
+            <span class="k">if</span> <span class="n">section</span><span class="p">:</span>
+                <span class="c1"># Изменение состава отделения и создание восхождения используют одну блокировку.</span>
+                <span class="n">section</span> <span class="o">=</span> <span class="n">Section</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">select_for_update</span><span class="p">()</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">pk</span><span class="o">=</span><span class="n">section</span><span class="o">.</span><span class="n">pk</span><span class="p">)</span><span class="o">.</span><span class="n">first</span><span class="p">()</span>
+                <span class="k">if</span> <span class="n">section</span> <span class="ow">is</span> <span class="kc">None</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">({</span><span class="s1">'section'</span><span class="p">:</span> <span class="s1">'Отделение не найдено'</span><span class="p">})</span>
+                <span class="n">climbers</span> <span class="o">=</span> <span class="nb">list</span><span class="p">(</span><span class="n">section</span><span class="o">.</span><span class="n">climbers</span><span class="o">.</span><span class="n">all</span><span class="p">())</span>
+                <span class="n">leader</span> <span class="o">=</span> <span class="n">section</span><span class="o">.</span><span class="n">leader</span>
+                <span class="k">if</span> <span class="ow">not</span> <span class="n">climbers</span> <span class="ow">or</span> <span class="n">leader</span> <span class="ow">not</span> <span class="ow">in</span> <span class="n">climbers</span><span class="p">:</span>
+                    <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">({</span><span class="s1">'section'</span><span class="p">:</span> <span class="s1">'Заполните состав и руководителя отделения'</span><span class="p">})</span>
+            <span class="k">else</span><span class="p">:</span>
+                <span class="c1"># Запросы ЛР3 могут по-прежнему передавать состав напрямую.</span>
+                <span class="n">section</span> <span class="o">=</span> <span class="n">Section</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">name</span><span class="o">=</span><span class="n">validated_data</span><span class="p">[</span><span class="s1">'title'</span><span class="p">],</span> <span class="n">leader</span><span class="o">=</span><span class="n">leader</span><span class="p">)</span>
+                <span class="n">section</span><span class="o">.</span><span class="n">climbers</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">climbers</span><span class="p">)</span>
+            <span class="n">ascent</span> <span class="o">=</span> <span class="n">Ascent</span><span class="o">.</span><span class="n">objects</span><span class="o">.</span><span class="n">create</span><span class="p">(</span><span class="n">section</span><span class="o">=</span><span class="n">section</span><span class="p">,</span> <span class="o">**</span><span class="n">validated_data</span><span class="p">)</span>
             <span class="n">ascent</span><span class="o">.</span><span class="n">climbers</span><span class="o">.</span><span class="n">set</span><span class="p">(</span><span class="n">climbers</span><span class="p">)</span>
             <span class="k">if</span> <span class="n">leader</span><span class="p">:</span>
                 <span class="n">ascent</span><span class="o">.</span><span class="n">participants</span><span class="o">.</span><span class="n">filter</span><span class="p">(</span><span class="n">climber</span><span class="o">=</span><span class="n">leader</span><span class="p">)</span><span class="o">.</span><span class="n">update</span><span class="p">(</span><span class="n">is_leader</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">ascent</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">instance</span><span class="p">,</span> <span class="n">validated_data</span><span class="p">):</span>
+        <span class="n">validated_data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'section'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="n">climbers</span> <span class="o">=</span> <span class="n">validated_data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'climbers'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="n">leader</span> <span class="o">=</span> <span class="n">validated_data</span><span class="o">.</span><span class="n">pop</span><span class="p">(</span><span class="s1">'leader'</span><span class="p">,</span> <span class="kc">None</span><span class="p">)</span>
         <span class="k">with</span> <span class="n">transaction</span><span class="o">.</span><span class="n">atomic</span><span class="p">():</span>
@@ -2098,6 +2287,7 @@ Framework.</p>
     <span class="c1"># М:М - восхождение с вложенными участниками (через ассоциативную модель) и маршрутом</span>
     <span class="n">route</span> <span class="o">=</span> <span class="n">RouteDetailSerializer</span><span class="p">(</span><span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
     <span class="n">participants</span> <span class="o">=</span> <span class="n">ParticipantNestedSerializer</span><span class="p">(</span><span class="n">many</span><span class="o">=</span><span class="kc">True</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
+    <span class="n">section_name</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">CharField</span><span class="p">(</span><span class="n">source</span><span class="o">=</span><span class="s1">'section.name'</span><span class="p">,</span> <span class="n">read_only</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
     <span class="k">class</span><span class="w"> </span><span class="nc">Meta</span><span class="p">:</span>
         <span class="n">model</span> <span class="o">=</span> <span class="n">Ascent</span>
@@ -2134,7 +2324,7 @@ Framework.</p>
 
 
 <span class="k">class</span><span class="w"> </span><span class="nc">AscentCompleteSerializer</span><span class="p">(</span><span class="n">serializers</span><span class="o">.</span><span class="n">Serializer</span><span class="p">):</span>
-    <span class="c1"># Всё, что вносится после завершения восхождения: факт, итог группы и каждого участника</span>
+    <span class="c1"># Фактические даты и итоги восхождения для отделения и каждого участника.</span>
     <span class="n">actual_start</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">()</span>
     <span class="n">actual_end</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">DateTimeField</span><span class="p">()</span>
     <span class="n">is_successful</span> <span class="o">=</span> <span class="n">serializers</span><span class="o">.</span><span class="n">BooleanField</span><span class="p">()</span>
@@ -2144,10 +2334,10 @@ Framework.</p>
     <span class="k">def</span><span class="w"> </span><span class="nf">validate</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">data</span><span class="p">):</span>
         <span class="k">if</span> <span class="n">data</span><span class="p">[</span><span class="s1">'actual_end'</span><span class="p">]</span> <span class="o">&lt;</span> <span class="n">data</span><span class="p">[</span><span class="s1">'actual_start'</span><span class="p">]:</span>
             <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span><span class="s1">'Фактическое завершение раньше фактического начала'</span><span class="p">)</span>
-        <span class="n">group</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">climbers</span><span class="o">.</span><span class="n">values_list</span><span class="p">(</span><span class="s1">'id'</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
+        <span class="n">climbers</span> <span class="o">=</span> <span class="nb">set</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">instance</span><span class="o">.</span><span class="n">climbers</span><span class="o">.</span><span class="n">values_list</span><span class="p">(</span><span class="s1">'id'</span><span class="p">,</span> <span class="n">flat</span><span class="o">=</span><span class="kc">True</span><span class="p">))</span>
         <span class="n">sent</span> <span class="o">=</span> <span class="p">[</span><span class="n">p</span><span class="p">[</span><span class="s1">'climber'</span><span class="p">]</span><span class="o">.</span><span class="n">id</span> <span class="k">for</span> <span class="n">p</span> <span class="ow">in</span> <span class="n">data</span><span class="p">[</span><span class="s1">'participants'</span><span class="p">]]</span>
-        <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">sent</span><span class="p">)</span> <span class="o">!=</span> <span class="n">group</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">sent</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">group</span><span class="p">):</span>
-            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span><span class="s1">'Нужно указать итог для каждого участника группы ровно один раз'</span><span class="p">)</span>
+        <span class="k">if</span> <span class="nb">set</span><span class="p">(</span><span class="n">sent</span><span class="p">)</span> <span class="o">!=</span> <span class="n">climbers</span> <span class="ow">or</span> <span class="nb">len</span><span class="p">(</span><span class="n">sent</span><span class="p">)</span> <span class="o">!=</span> <span class="nb">len</span><span class="p">(</span><span class="n">climbers</span><span class="p">):</span>
+            <span class="k">raise</span> <span class="n">serializers</span><span class="o">.</span><span class="n">ValidationError</span><span class="p">(</span><span class="s1">'Нужно указать итог для каждого участника восхождения ровно один раз'</span><span class="p">)</span>
         <span class="k">return</span> <span class="n">data</span>
 
     <span class="k">def</span><span class="w"> </span><span class="nf">update</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">ascent</span><span class="p">,</span> <span class="n">validated_data</span><span class="p">):</span>
